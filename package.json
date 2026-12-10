@@ -1,0 +1,27 @@
+{
+  "name": "mcp-starter",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Agent-first MCP server template: runtime-agnostic core, Cloudflare adapter, guides as skills, confirm gate, feedback loop",
+  "scripts": {
+    "dev": "wrangler dev",
+    "dev:node": "tsx src/adapters/node/main.ts",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test && node scripts/check-dashes.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0",
+    "wrangler": "^4.171.0"
+  }
+}

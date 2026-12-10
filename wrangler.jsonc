@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "starter-mcp",
+  "main": "src/adapters/cloudflare/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    { "binding": "DB", "database_name": "starter-mcp", "database_id": "REPLACE_WITH_D1_ID", "migrations_dir": "migrations" }
+  ]
+  // Secrets (wrangler secret put): LINEAR_API_KEY, LINEAR_TEAM_ID (optional)
+}
