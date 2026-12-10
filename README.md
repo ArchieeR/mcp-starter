@@ -1,4 +1,4 @@
-# mcp-starter
+# mcp-future
 
 An agent-first MCP server template. Build the agent's interface first and the UI second.
 
