@@ -11,7 +11,7 @@ describe('the shape rules', () => {
     const all = new Set(ALL.map((t) => t.name));
     for (const t of ALL) {
       expect(t.name).toMatch(new RegExp(`^${APP.prefix}_[a-z]+(_[a-z]+)*_(list|read|save|send|search|create|delete|open)$`));
-      expect(/[–—]/.test(t.description + t.title)).toBe(false);
+      expect(/[\u2013\u2014]/.test(t.description + t.title)).toBe(false);
       for (const named of t.description.match(toolNamePattern(APP.prefix)) ?? []) expect(all.has(named)).toBe(true);
     }
   });
@@ -49,6 +49,6 @@ describe('the shape rules', () => {
   });
 
   it('no long dashes anywhere in guides', () => {
-    for (const g of APP.guides) expect(/[–—]/.test(g.body + g.description)).toBe(false);
+    for (const g of APP.guides) expect(/[\u2013\u2014]/.test(g.body + g.description)).toBe(false);
   });
 });

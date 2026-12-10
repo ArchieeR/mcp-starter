@@ -7,7 +7,7 @@ const walk = (dir) => {
     if (['node_modules', '.git', '.wrangler'].includes(f)) continue;
     const p = join(dir, f);
     if (statSync(p).isDirectory()) walk(p);
-    else if (/\.(ts|md|mjs|sql|jsonc)$/.test(f) && /[–—]/.test(readFileSync(p, 'utf8'))) bad.push(p);
+    else if (/\.(ts|md|mjs|sql|jsonc)$/.test(f) && /[\u2013\u2014]/.test(readFileSync(p, 'utf8'))) bad.push(p);
   }
 };
 walk('.');
