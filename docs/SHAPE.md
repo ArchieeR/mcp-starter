@@ -22,7 +22,12 @@ Every rule has a status. A rule moves up only after a real Claude and a real Cha
 | Third-party text labelled as data | `starter_note_read` | Proven |
 | Stale writes refused, never merged; batches all or nothing with a cap | example notes tools | Proven |
 | Safe retries with an idempotency key; reused key with new args refused | `src/core/idempotency.ts` | Trial |
-| MCP Apps widget as a `ui://` resource linked by `_meta.ui.resourceUri` | `src/app/widgets` | Trial |
+| MCP Apps widget as a `ui://` resource linked by `_meta.ui.resourceUri` | `src/app/widgets` | Proven |
+| Widgets built with `defineWidget`: inline only, `textContent`, theme-aware, actions through `app.callTool` | `src/core/ui.ts`, [GENERATIVE-UI.md](GENERATIVE-UI.md) | Trial |
+| Every app runs the conformance suite | `src/core/conformance.ts` | Trial |
+| Five test layers and eight checks per write tool | [TESTING.md](TESTING.md) | Proven |
+| Agent evals on a real model before each release, a case for every agent bug | `evals/` | Trial |
+| Smoke test every deploy from the outside | `scripts/smoke.mjs` | Proven |
 | Runtime-agnostic core with Workers, Node and Firebase adapters | `src/adapters` | Trial |
 | Spending says what it spent | add to any tool that spends | Open |
 | Unknown tool or argument gets a hint naming the closest real one | needs an SDK hook | Open |

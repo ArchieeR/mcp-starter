@@ -1,34 +1,24 @@
-import type { Widget } from '../../core';
+import { defineWidget } from '../../core';
 
 /**
- * MCP Apps widget for starter_note_read. Self-contained HTML; the host passes
- * the tool result over postMessage (ui/notifications/tool-result). Theme-aware:
- * follows the host's light or dark mode. The text answer still stands alone
- * for hosts without MCP Apps. Swap in your own React build output here.
+ * Generative UI for starter_note_read: the note as a card, with a button that
+ * opens the list through tools/call. The tool's text answer still stands alone.
  */
-const html = `<!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<style>
-:root{color-scheme:light dark;--bg:#fff;--fg:#1a1a1a;--muted:#666;--line:#e5e5e5}
-@media (prefers-color-scheme:dark){:root{--bg:#161616;--fg:#f2f2f2;--muted:#9a9a9a;--line:#2a2a2a}}
-[data-theme=dark]{--bg:#161616;--fg:#f2f2f2;--muted:#9a9a9a;--line:#2a2a2a}
-[data-theme=light]{--bg:#fff;--fg:#1a1a1a;--muted:#666;--line:#e5e5e5}
-body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
-.card{border:1px solid var(--line);border-radius:6px;padding:16px}
-h1{font-size:18px;margin:0 0 4px}.v{color:var(--muted);font-size:13px}
-pre{white-space:pre-wrap;font:inherit;margin:12px 0 0}
-</style></head>
-<body><div class="card"><h1 id="t">Loading</h1><div class="v" id="v"></div><pre id="b"></pre></div>
-<script>
-addEventListener('message', (e) => {
-  const m = e.data || {};
-  if (m.method === 'ui/notifications/host-context-changed' && m.params && m.params.theme) document.documentElement.dataset.theme = m.params.theme;
-  if (m.method !== 'ui/notifications/tool-result') return;
-  const d = (m.params && m.params.structuredContent) || {};
-  document.getElementById('t').textContent = d.title || 'Note';
-  document.getElementById('v').textContent = d.version ? 'Version ' + d.version : '';
-  document.getElementById('b').textContent = d.body || '';
+export const noteCard = defineWidget('starter', {
+  name: 'note-card',
+  title: 'Note',
+  css: 'h1{font-size:18px;margin:0 0 4px}pre{white-space:pre-wrap;font:inherit;margin:12px 0}ul{padding-left:18px;margin:8px 0 0}',
+  render: `
+  var h = document.createElement('h1'); h.textContent = data.title || 'Note'; root.appendChild(h);
+  var v = document.createElement('div'); v.className = 'muted'; v.textContent = data.version ? 'Version ' + data.version : ''; root.appendChild(v);
+  var b = document.createElement('pre'); b.textContent = data.body || ''; root.appendChild(b);
+  var btn = document.createElement('button'); btn.textContent = 'Show my other notes'; root.appendChild(btn);
+  btn.onclick = function(){
+    btn.disabled = true;
+    app.callTool('starter_notes_list', {limit: 10}).then(function(r){
+      var ul = document.createElement('ul');
+      ((r && r.structuredContent && r.structuredContent.notes) || []).forEach(function(n){ var li = document.createElement('li'); li.textContent = n.title; ul.appendChild(li); });
+      root.appendChild(ul);
+    });
+  };`,
 });
-</script></body></html>`;
-
-export const noteCard: Widget = { uri: 'ui://starter/note-card.html', name: 'note-card', html };

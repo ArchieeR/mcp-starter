@@ -13,13 +13,18 @@ It is the pattern from the Rheos MCP and the aldr.md MCP, as a repo you copy. Th
   - guides served as skills over MCP (`skill://<prefix>/<name>/SKILL.md`), plus a `<prefix>_guide_read` fallback
   - built-in `<prefix>_capabilities_read` and `<prefix>_feedback_send` (stores every report, files to Linear, comments instead of duplicating within 7 days)
   - safe retries with idempotency keys
-  - MCP Apps widgets as `ui://` resources
+  - generative UI: MCP Apps widgets built with `defineWidget` (host bridge, theme, safe defaults), see [docs/GENERATIVE-UI.md](docs/GENERATIVE-UI.md)
 - **Adapters** (`src/adapters`):
   - Cloudflare Workers with D1 (our default)
   - Node (any host; in-memory stores to start)
   - Firebase Functions with Firestore (optional)
 - **An example app** (`src/app`): notes, showing orient-first reads, capped all-or-nothing batches, stale writes refused, a yes before overwriting, and third-party text labelled as data.
-- **Tests** that act like an agent: real MCP round trips for 2025 and 2026 clients, both yes routes, stale writes, retries, per-caller skills, widgets, feedback.
+- **Testing and QA for agents** ([docs/TESTING.md](docs/TESTING.md)):
+  - a conformance suite every app gets for free, which fails on broken rules (names, descriptions, guides, roles, unsafe widgets)
+  - MCP round trips for 2025 and 2026 clients over the real transport
+  - agent evals: a real model drives the server through its guides on cases you write (`npm run evals`)
+  - a smoke test for deployed servers (`npm run smoke`)
+  - CI on every push
 
 ## Start a new app
 
@@ -36,6 +41,8 @@ npm install
 npm test
 npm run dev:node        # Node, prints a dev agent key
 npm run dev             # Cloudflare (wrangler dev)
+npm run evals           # agent evals, needs Claude API access (ant auth login or ANTHROPIC_API_KEY)
+npm run smoke -- <url> [key]
 ```
 
 Cloudflare: create a D1 database, put its id in `wrangler.jsonc`, run `npx wrangler d1 migrations apply starter-mcp --remote`, then `npm run deploy`. Optional secrets: `LINEAR_API_KEY`, `LINEAR_TEAM_ID`.
