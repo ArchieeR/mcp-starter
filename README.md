@@ -6,7 +6,7 @@ It is the pattern from the Rheos MCP and the aldr.md MCP, as a repo you copy. Th
 
 ## What you get
 
-- **A runtime-agnostic core** (`src/core`) on MCP SDK 2 (`@modelcontextprotocol/server` 2.4.0, spec 2026-07-28, stateless):
+- **A runtime-agnostic core** (`src/core`) on MCP SDK 2 (`@modelcontextprotocol/server` 2.5.0, spec 2026-07-28, stateless):
   - one tool registry, tools by role (public, member, admin; people or agents)
   - typed outputs for code mode, one refusal shape, an audit log
   - the person's yes: an elicitation form where the client has one, else a `confirm_token` round trip, with the proof held by the server
