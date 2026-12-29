@@ -1,4 +1,4 @@
-# mcp-future
+# mcp-starter
 
 An agent-first MCP server template. Build the agent's interface first and the UI second.
 
@@ -57,3 +57,7 @@ Agent keys: `newApiKey(prefix)` makes one. Store only its SHA-256 hash in `agent
 ## Don't build on
 
 Sampling, Roots, Logging and the old HTTP+SSE transport are deprecated in spec 2026-07-28. Run model calls server-side (for example the Vercel AI SDK, provider swappable).
+
+## License
+
+MIT
